@@ -17,22 +17,12 @@ export default function Header() {
         padding: '10px 16px',
       }}
     >
-      <Link
-        aria-label="myshelf home"
-        to="/"
-        style={{
-          color: 'inherit',
-          display: 'inline-flex',
-          alignItems: 'center',
-          minHeight: '44px',
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(1.1rem, 5vw, 1.6rem)',
-          lineHeight: 1,
-          textDecoration: 'none',
-        }}
-      >
-        myshelf
+      {/* Brutalist logo: styles live in index.css (.logo) */}
+      <Link to="/" className="logo" aria-label="myshelf, home">
+        <span className="logo-my" aria-hidden="true">my</span>
+        <span className="logo-shelf" aria-hidden="true">shelf</span>
       </Link>
+
       <nav
         aria-label="Main navigation"
         style={{ alignItems: 'center', display: 'flex', gap: '8px' }}
@@ -51,7 +41,7 @@ export default function Header() {
           Shop
         </Link>
         <Link
-          aria-label={`Bag, ${count} items`}
+          aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
           className="btn btn-secondary"
           to="/bag"
           style={{

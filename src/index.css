@@ -419,3 +419,51 @@ h1, h2, h3 {
   .success-details, .success-summary > section { margin-bottom: 20px; }
   .success-item { break-inside: avoid; }
 }
+
+/* Logo: just the words, each with a stacked hard shadow (no blur) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  min-height: 44px;
+  padding: 2px 10px 12px 2px;   /* room so the shadows are never clipped */
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 5.5vw, 1.9rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--mint);
+  transform: rotate(-2deg);
+}
+.logo span {
+  display: inline-block;
+  transition: transform .08s, text-shadow .08s;
+}
+
+/* "my": one layer of elevation */
+.logo-my {
+  text-shadow: 3px 3px 0 var(--steel);
+}
+/* "shelf": two layers, so it sits higher than "my" */
+.logo-shelf {
+  text-shadow: 3px 3px 0 var(--steel), 6px 6px 0 var(--ink);
+}
+
+/* Hover: the words lift */
+.logo:hover .logo-my {
+  transform: translate(-2px, -2px);
+  text-shadow: 5px 5px 0 var(--steel);
+}
+.logo:hover .logo-shelf {
+  transform: translate(-2px, -2px);
+  text-shadow: 5px 5px 0 var(--steel), 10px 10px 0 var(--ink);
+}
+/* Press: the words drop flat */
+.logo:active .logo-my,
+.logo:active .logo-shelf {
+  transform: translate(3px, 3px);
+  text-shadow: 1px 1px 0 var(--steel);
+}
+
+.logo:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
