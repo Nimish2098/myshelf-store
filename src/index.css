@@ -184,3 +184,55 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   .skeleton-card, .variant-sheet { animation: none; }
 }
+
+/* Bag and reusable price summary */
+.bag { max-width: 1440px; margin: 0 auto; padding: 0 6px 12px 0; }
+.bag-filled { padding-bottom: 110px; }
+.bag-heading h1 { font-size: clamp(3rem, 10vw, 7rem); margin: 12px 0; }
+.bag-heading p { font-weight: 700; }
+.bag-empty, .bag-coupon, .bag-delivery, .price-breakdown { padding: 20px; box-shadow: var(--shadow); }
+.bag-empty p { margin-bottom: 24px; }
+.bag-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.bag-layout, .bag-items-column, .bag-summary { display: grid; gap: 24px; min-width: 0; }
+.bag-items { display: grid; gap: 24px; list-style: none; padding: 0; margin: 0; }
+.bag-item { min-width: 0; box-shadow: var(--shadow); }
+.bag-item-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: var(--border); }
+.bag-item-details { min-width: 0; padding: 16px; }
+.bag-item-details h2 { font-size: 1.35rem; margin: 0 0 16px; }
+.bag-variant { display: grid; gap: 6px; margin-bottom: 16px; font-weight: 700; }
+.bag-variant select { min-height: 44px; max-width: 100%; padding: 8px; font: inherit; }
+.bag-line-total { margin: 12px 0 16px; }
+.bag-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 0 6px 6px 0; }
+.bag-stepper { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.bag-stepper .btn { min-width: 44px; padding: 8px; font-size: 1.2rem; }
+.bag-stepper span { min-width: 2ch; text-align: center; }
+.bag-savings { justify-self: start; margin: 0 6px; }
+.bag-delivery p { margin: 0; font-weight: 700; }
+.bag-progress { height: 24px; margin-top: 12px; border: var(--border); background: var(--paper); }
+.bag-progress span { display: block; height: 100%; background: var(--steel); }
+.bag-coupon h2, .price-breakdown h2 { margin: 0 0 16px; font-size: 1.35rem; }
+.bag-coupon p { overflow-wrap: anywhere; }
+.bag-coupon-message:empty { display: none; }
+.price-breakdown dl { margin: 0; }
+.price-breakdown dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.price-breakdown dd { margin: 0; text-align: right; font-family: var(--font-mono); }
+.price-breakdown .price-payable { margin: 12px -20px -20px; padding: 16px 20px; font-weight: 700; font-size: 1.1rem; }
+.bag-checkout-bar {
+  position: fixed; z-index: 40; right: 0; bottom: var(--footer-h, 56px); left: 0;
+  padding: 10px 22px 16px 16px; border-top: var(--border); background: var(--paper);
+}
+.bag-checkout { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; text-decoration: none; }
+.bag-checkout-desktop { display: none; }
+
+@media (min-width: 640px) {
+  .bag-item { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+  .bag-item-image { height: 100%; border-bottom: 0; border-right: var(--border); }
+}
+@media (min-width: 1024px) {
+  .bag-filled { padding-bottom: 12px; }
+  .bag-layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: start; }
+  .bag-summary { position: sticky; top: 24px; }
+  .bag-checkout-bar { position: static; padding: 0 6px 6px 0; border: 0; background: none; }
+  .bag-checkout-mobile { display: none; }
+  .bag-checkout-desktop { display: inline; }
+}
