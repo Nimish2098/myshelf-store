@@ -236,3 +236,30 @@ h1, h2, h3 {
   .bag-checkout-mobile { display: none; }
   .bag-checkout-desktop { display: inline; }
 }
+
+/* Coupon entry and offer cards */
+.coupons { max-width: 1440px; margin: 0 auto; padding: 0 6px 12px 0; }
+.coupons-heading h1 { font-size: clamp(3rem, 10vw, 7rem); margin: 12px 0; }
+.coupons-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; }
+.coupons-empty, .coupon-form, .coupon-card { padding: 20px; box-shadow: var(--shadow); }
+.coupons-empty p { margin: 0 0 24px; }
+.coupons-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.coupon-form { display: grid; gap: 12px; }
+.coupon-form label { font-weight: 700; }
+.coupon-form-controls { display: flex; flex-wrap: wrap; gap: 14px; padding: 0 6px 6px 0; }
+.coupon-form input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; }
+.coupon-error { margin: 0; font-weight: 700; }
+.coupon-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.coupon-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
+.coupon-card h3 { margin: 16px 0 0; font-size: 1.35rem; }
+.coupon-card p { margin: 12px 0 0; }
+.coupon-card .coupon-code { max-width: 100%; margin: 0; padding: 8px 12px; border: 3px dashed var(--ink); font-size: 1.25rem; font-weight: 700; }
+.coupon-card .coupon-best { margin: 0 6px 16px; }
+.coupon-card-unavailable { background: var(--mint); border-style: dashed; }
+.coupon-saving, .coupon-reason { font-weight: 700; }
+.coupon-action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding: 20px 6px 6px 0; }
+.coupon-apply { margin-top: 20px; }
+
+@media (min-width: 768px) {
+  .coupon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
