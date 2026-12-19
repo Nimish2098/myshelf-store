@@ -22,6 +22,9 @@ export default function Header() {
         to="/"
         style={{
           color: 'inherit',
+          display: 'inline-flex',
+          alignItems: 'center',
+          minHeight: '44px',
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(1.1rem, 5vw, 1.6rem)',
           lineHeight: 1,

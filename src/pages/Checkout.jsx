@@ -71,18 +71,18 @@ export default function Checkout() {
         processingRef.current = false
         return
       }
-      const { totalMRP, productDiscount, couponDiscount, delivery, payable } = pricing
+      const { totalMRP, productDiscount, couponDiscount, delivery, payable, lines } = pricing
       const order = {
         orderId: `MS${String(Math.floor(Math.random() * 100000000)).padStart(8, '0')}`,
         amount: payable, method: methodLabel(method, form), paidAt: new Date().toISOString(),
         couponCode: coupon ? coupon.code : null,
         items: items.map(({ name, variantLabel, variant, qty, price, image }) => ({ name, variantLabel, variant, qty, price, image })),
-        pricing: { totalMRP, productDiscount, couponDiscount, delivery, payable },
+        pricing: { totalMRP, productDiscount, couponDiscount, delivery, payable, lines },
         address,
       }
       try {
-        localStorage.setItem('myshelf-last-order', JSON.stringify(order))
         localStorage.setItem('myshelf-last-method', method)
+        localStorage.setItem('myshelf-last-order', JSON.stringify(order))
       } catch {
         setFailure('Could not save your mock order. Please check your browser storage and try again.')
         setProcessing(false)
@@ -97,7 +97,7 @@ export default function Checkout() {
   return (
     <div className="checkout">
       <header className="checkout-heading"><h1>Checkout</h1></header>
-      <div className="card checkout-banner">Mock checkout. No real money moves and nothing is stored. Test card: 4111 1111 1111 1111, any future expiry, any 3-digit CVV. Use UPI ID fail@upi to see a failed payment.</div>
+      <div className="card checkout-banner">Mock checkout. No real money moves. Your order and payment method are saved in this browser; card details are not stored. Test card: 4111 1111 1111 1111, any future expiry, any 3-digit CVV. Use UPI ID fail@upi to see a failed payment.</div>
       <hr className="shelf-line" />
       <div className="checkout-layout">
         <form id="checkout-form" noValidate onSubmit={handlePay} aria-busy={processing}>

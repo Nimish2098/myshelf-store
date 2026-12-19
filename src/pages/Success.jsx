@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import ReceiptItem from '../components/ReceiptItem'
 import SuccessCheck from '../components/SuccessCheck'
 import { formatINR } from '../lib/format'
-import { estimatedDelivery, formatDateTimeIST, formatDeliveryDate, loadLastOrder } from '../lib/order'
+import { estimatedDelivery, formatDateTimeIST, formatDeliveryDate, loadLastOrder, receiptLines } from '../lib/order'
 import { useBag } from '../state/BagContext'
 
 export default function Success() {
@@ -28,9 +29,10 @@ export default function Success() {
     navigate('/', { replace: true })
   }
 
-  if (!order) return <Navigate to="/" replace />
+  if (!order) return <Navigate to="/" replace state={{ notice: 'No valid saved order was found.' }} />
 
-  const { address, pricing } = order
+  const { address } = order
+  const pricing = { ...order.pricing, lines: receiptLines(order) }
 
   return (
     <div className="success">
@@ -66,15 +68,7 @@ export default function Success() {
             <h2 id="success-items-heading">Items summary</h2>
             <ul className="success-items">
               {order.items.map((item, index) => (
-                <li className="card success-item" key={`${item.name}-${item.variant}-${index}`}>
-                  <img src={item.image} alt={item.name} />
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>{item.variantLabel}: {item.variant}</p>
-                    <p>Qty {item.qty}</p>
-                    <strong>{formatINR(item.price * item.qty)}</strong>
-                  </div>
-                </li>
+                <ReceiptItem item={item} lineTotal={pricing.lines[index].lineTotal} key={`${item.name}-${item.variant}-${index}`} />
               ))}
             </ul>
           </section>

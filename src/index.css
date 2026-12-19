@@ -376,7 +376,9 @@ h1, h2, h3 {
 .success-order-id { font-size: 1.2rem; font-weight: 700; letter-spacing: .08em; }
 .success-items { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0 6px 6px 0; }
 .success-item { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 12px; box-shadow: var(--shadow); }
-.success-item img { display: block; width: 90px; height: 90px; object-fit: cover; border: var(--border); }
+.success-item > img, .success-item > .product-placeholder { width: 90px; height: 90px; object-fit: cover; border: var(--border); }
+.success-item > img { display: block; }
+.success-item > .product-placeholder { font-size: .65rem; padding: 4px; }
 .success-item h3 { margin: 0 0 8px; font-size: 1rem; }
 .success-item p { margin: 4px 0; }
 .success-totals table { width: 100%; border-collapse: collapse; }
@@ -408,6 +410,7 @@ h1, h2, h3 {
   body:has(.success) #root > a,
   .success-check, .success-actions, .success-error { display: none !important; }
   body:has(.success) #main { padding: 0 !important; }
+  body:has(.success) #root > .checkout-banner { display: none; }
   .success { max-width: none; padding: 0; }
   .success .card, .success .dark-ink { background: var(--white); color: black; box-shadow: none; }
   .success-hero { border: 0; padding: 0; text-align: left; }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
 import SkeletonCard from '../components/SkeletonCard.jsx'
 import Toast from '../components/Toast.jsx'
@@ -9,6 +10,7 @@ const categories = ['All', ...new Set(products.map((product) => product.category
 const discount = (product) => Math.round((product.mrp - product.price) / product.mrp * 100)
 
 export default function Listing() {
+  const { state } = useLocation()
   const [sort, setSort] = useState('featured')
   const [category, setCategory] = useState('All')
   const [loading, setLoading] = useState(true)
@@ -45,6 +47,7 @@ export default function Listing() {
         <p>Everything here is from my own shelf. Prices are pretend.</p>
       </header>
 
+      {state?.notice && <p className="card checkout-banner" role="status">{state.notice}</p>}
       <hr className="shelf-line" />
       <div className="listing-controls">
         <div className="listing-sort">

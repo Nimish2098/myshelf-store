@@ -3,8 +3,8 @@
 export const coupons = [
   {
     code: 'SHELF200',
-    title: 'Flat ₹200 off',
-    description: 'On orders of ₹1,500 or more',
+    title: `Flat ${formatINR(200)} off`,
+    description: `On orders of ${formatINR(1500)} or more`,
     type: 'flat',
     value: 200,
     minOrder: 1500,
@@ -12,8 +12,8 @@ export const coupons = [
   },
   {
     code: 'NEWSHELF15',
-    title: '15% off, up to ₹300',
-    description: 'On orders of ₹999 or more',
+    title: `15% off, up to ${formatINR(300)}`,
+    description: `On orders of ${formatINR(999)} or more`,
     type: 'percent',
     value: 15,
     maxDiscount: 300,
@@ -22,8 +22,8 @@ export const coupons = [
   },
   {
     code: 'SNACK50',
-    title: 'Flat ₹50 off',
-    description: 'On orders of ₹299 or more',
+    title: `Flat ${formatINR(50)} off`,
+    description: `On orders of ${formatINR(299)} or more`,
     type: 'flat',
     value: 50,
     minOrder: 299,
@@ -31,8 +31,8 @@ export const coupons = [
   },
   {
     code: 'BIG10',
-    title: '10% off, up to ₹2,000',
-    description: 'On orders of ₹10,000 or more',
+    title: `10% off, up to ${formatINR(2000)}`,
+    description: `On orders of ${formatINR(10000)} or more`,
     type: 'percent',
     value: 10,
     maxDiscount: 2000,
@@ -41,8 +41,8 @@ export const coupons = [
   },
   {
     code: 'DIARY100',
-    title: 'Flat ₹100 off',
-    description: 'On orders of ₹600 or more',
+    title: `Flat ${formatINR(100)} off`,
+    description: `On orders of ${formatINR(600)} or more`,
     type: 'flat',
     value: 100,
     minOrder: 600,
@@ -50,7 +50,7 @@ export const coupons = [
   },
   {
     code: 'OLDSHELF',
-    title: '20% off, up to ₹500',
+    title: `20% off, up to ${formatINR(500)}`,
     description: 'Festive offer (ended)',
     type: 'percent',
     value: 20,
@@ -59,3 +59,4 @@ export const coupons = [
     expiry: '2026-11-30',
   },
 ];
+import { formatINR } from '../lib/format';

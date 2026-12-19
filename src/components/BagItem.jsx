@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { formatINR } from '../lib/format'
 
-export default function BagItem({ item, dispatch }) {
+export default function BagItem({ item, lineTotal, dispatch }) {
   const variantId = useId()
   // Some shelf products do not have a photo yet.
   const [imageMissing, setImageMissing] = useState(false)
@@ -30,7 +30,7 @@ export default function BagItem({ item, dispatch }) {
           <strong>{formatINR(item.price)}</strong>
           <s>{formatINR(item.mrp)}</s>
         </p>
-        <p className="bag-line-total">Line total: <strong>{formatINR(item.price * item.qty)}</strong></p>
+        <p className="bag-line-total">Line total: <strong>{formatINR(lineTotal)}</strong></p>
         <div className="bag-item-actions">
           <div className="bag-stepper">
             <button

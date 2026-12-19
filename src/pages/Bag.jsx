@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import BagItem from '../components/BagItem.jsx'
 import PriceBreakdown from '../components/PriceBreakdown.jsx'
 import { formatINR } from '../lib/format'
+import { FREE_DELIVERY_ABOVE } from '../lib/pricing'
 import { useBag } from '../state/BagContext'
 
 export default function Bag() {
@@ -30,7 +31,7 @@ export default function Bag() {
         <div className="bag-layout">
           <div className="bag-items-column">
             <ul className="bag-items">
-              {items.map((item) => <BagItem key={item.key} item={item} dispatch={dispatch} />)}
+              {items.map((item, index) => <BagItem key={item.key} item={item} lineTotal={pricing.lines[index].lineTotal} dispatch={dispatch} />)}
             </ul>
 
             {pricing.totalSavings > 0 && (
@@ -47,10 +48,10 @@ export default function Bag() {
                     role="progressbar"
                     aria-label="Progress to free delivery"
                     aria-valuemin={0}
-                    aria-valuemax={999}
-                    aria-valuenow={999 - pricing.amountForFreeDelivery}
+                    aria-valuemax={FREE_DELIVERY_ABOVE}
+                    aria-valuenow={FREE_DELIVERY_ABOVE - pricing.amountForFreeDelivery}
                   >
-                    <span style={{ width: `${(999 - pricing.amountForFreeDelivery) / 999 * 100}%` }} />
+                    <span style={{ width: `${(FREE_DELIVERY_ABOVE - pricing.amountForFreeDelivery) / FREE_DELIVERY_ABOVE * 100}%` }} />
                   </div>
                 </>
               ) : <p>You've got free delivery</p>}

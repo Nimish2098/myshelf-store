@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
@@ -13,10 +13,15 @@ import Success from './pages/Success.jsx'
 export default function App() {
   const { pathname } = useLocation()
   const [skipFocused, setSkipFocused] = useState(false)
+  const previousPath = useRef(pathname)
 
   useEffect(() => {
     // Start each destination at the top rather than keeping the previous scroll position.
     window.scrollTo(0, 0)
+    if (previousPath.current !== pathname && pathname !== '/success') {
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    previousPath.current = pathname
   }, [pathname])
 
   return (

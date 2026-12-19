@@ -2,6 +2,7 @@ import { formatINR } from '../lib/format'
 
 export default function CouponCard({ coupon, issue, saving, isBest, isApplied, onApply, onRemove }) {
   const expiry = new Date(coupon.expiry).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
