@@ -1,16 +1,103 @@
-# React + Vite
+# myshelf-store
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive mock shopping experience built with React and Vite. Browse a personal shelf, add products to a bag, apply coupons, complete a mock checkout, and view an order receipt.
 
-Currently, two official plugins are available:
+- **Repository:** [Nimish2098/myshelf-store](https://github.com/Nimish2098/myshelf-store)
+- **Live demo:** [myshelf-store.vercel.app](https://myshelf-store.vercel.app/)
+- **Video walkthrough:** [myshelf-store/video](https://youtu.be/av8yzYH8WYM)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+The current screenshot assets show four desktop screens. The coupons screen and mobile captures still need to be added.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Product listing
 
-## Expanding the Oxlint configuration
+![Desktop product listing](public/images/1.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Shopping bag
+
+![Desktop shopping bag](public/images/2.png)
+
+### Checkout
+
+![Desktop checkout](public/images/3.png)
+
+### Order confirmation
+
+![Desktop order confirmation](public/images/4.png)
+
+## Design Direction
+
+- **Direction:** A brutalist, editorial take on a personal storefront, using hard borders, offset shadows, a visible grid, and a cool mint-and-ink palette.
+- **Key decisions:** Keep the experience focused on one shopping flow, share bag and pricing state across screens, and use plain CSS rather than adding a UI library.
+- **Trade-offs and next steps:** Checkout is intentionally a browser-only mock, not a real payment integration. With more time, I would add automated end-to-end coverage for the full flow and capture the missing coupon and mobile screenshots.
+
+## Features
+
+- Browse, filter, and sort products
+- Choose product variants and adjust bag quantities
+- Apply or remove coupons
+- View pricing totals and free-delivery progress
+- Choose a delivery address and mock payment method
+- Place an order, view the receipt, and print it
+- Responsive layout with keyboard and screen-reader support
+
+## Routes
+
+| Route | Screen |
+| --- | --- |
+| `/` | Product listing |
+| `/bag` | Shopping bag |
+| `/coupons` | Coupon selection |
+| `/checkout` | Delivery and payment |
+| `/success` | Order confirmation |
+
+## Mock Payment Testing
+
+No real payment is processed. Card details stay in component state and are never saved.
+
+- Test card: `4111 1111 1111 1111`
+- Use any future expiry date and any 3-digit CVV
+- Use UPI ID `fail@upi` to simulate a failed payment
+- Cash on delivery is unavailable for payable amounts of `₹5,000` or more
+
+## Tech Stack
+
+- React 19 and React Router
+- Vite
+- Plain CSS
+- Vitest
+- Oxlint
+
+## Setup
+
+Requires Node.js and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+## Scripts
+
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run preview  # Preview the production build
+npm run test     # Run the test suite
+npm run lint     # Run Oxlint
+```
+
+## Project Structure
+
+```text
+src/
+  components/  Reusable interface components
+  data/        Products and coupons
+  lib/         Pricing, formatting, validation, and order utilities
+  pages/       Listing, bag, coupons, checkout, and success screens
+  state/       Shared bag state
+public/images/ Screenshot and product assets
+```
