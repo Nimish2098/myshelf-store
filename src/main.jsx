@@ -1,15 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
+import App from './App.jsx'
+import { BagProvider } from './state/BagContext.jsx'
+import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-    <BagProvider>
-      <App />
-    </BagProvider>
+      <BagProvider>
+        <App />
+      </BagProvider>
     </BrowserRouter>
   </StrictMode>,
 )

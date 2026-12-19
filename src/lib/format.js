@@ -1,0 +1,1 @@
+export const formatINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
