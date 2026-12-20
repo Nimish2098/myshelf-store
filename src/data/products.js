@@ -50,7 +50,7 @@ export const products = [
     alt: 'My old diary',
     variantLabel: 'Pages',
     variants: ['Ruled', 'Blank'],
-    note: 'My oldest possession 📓 It has been with me from my student days till now ✍️',
+    note: 'My oldest possession ',
   },
   {
     id: 'swimming',
@@ -63,7 +63,7 @@ export const products = [
     alt: 'My swimming gear',
     variantLabel: 'Session',
     variants: ['Casual dip', 'Proper laps'],
-    note: 'Swimming is my hobby 🏊 I do it sometimes... no idea why 🤷',
+    note: 'Why do people swim🤷',
   },
 
   // ---- DRAFTS: replace with your real photos and notes (edit anything untrue) ----
@@ -88,4 +88,16 @@ export const products = [
   { id: 'charger', brand: 'My Shelf', name: 'The Lifeline Charger', category: 'Tech', price: 799, mrp: 1199,
     image: '/images/charger.jpg', alt: 'My charger', variantLabel: 'Cable', variants: ['Short', 'Long'],
     note: 'Always at 1%... then saved 🔌' },
+  { id: 'glasses', brand: 'My Shelf', name: 'The Shade Glasses', category: 'Gear', price: 699, mrp: 999,
+    image: '/images/glasses.jpg', alt: 'My sunglasses in a blue case', variantLabel: 'Style', variants: ['Everyday', 'Bright sun'],
+    note: 'For sunnier days and dramatically timed exits 😎' },
+  { id: 'nailcutter', brand: 'My Shelf', name: 'The Pocket Nail Cutter', category: 'Gear', price: 149, mrp: 249,
+    image: '/images/nailcutter.jpg', alt: 'My black pocket nail cutter', variantLabel: 'Use', variants: ['Quick trim', 'Careful trim'],
+    note: 'Small enough for every bag. Sharp enough for the job ✂️' },
+  { id: 'pencil', brand: 'My Shelf', name: 'The Work Pencil', category: 'Paper', price: 49, mrp: 79,
+    image: '/images/pencil.jpg', alt: 'My blue mechanical pencil', variantLabel: 'Lead', variants: ['Fine', 'Bold'],
+    note: 'For quick notes, rough sketches, and better ideas ✏️' },
+  { id: 'spoon', brand: 'My Shelf', name: 'The Wooden Spoon', category: 'Gear', price: 199, mrp: 299,
+    image: '/images/spoon.jpg', alt: 'My wooden serving spoon', variantLabel: 'Dish', variants: ['Sweet', 'Savory'],
+    note: 'Simple, sturdy, and still the best stirrer in the kitchen 🥄' },
 ];

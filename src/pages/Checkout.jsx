@@ -9,9 +9,10 @@ import { useBag } from '../state/BagContext'
 
 const methods = ['upi', 'card', 'netbanking', 'cod']
 const initialForm = { upiApp: '', upiId: '', number: '', expiry: '', cvv: '', name: '', bank: '' }
+// Keep valid mock phone values in order data while displaying the requested mask.
 const savedAddresses = [
-  { label: 'Home', name: 'Nimish Rao', line: '221B MG Road', city: 'Bengaluru, Karnataka', pincode: '560001', phone: '9876543210' },
-  { label: 'Work', name: 'Nimish Rao', line: '42 Sample Street', city: 'Bengaluru, Karnataka', pincode: '560002', phone: '9876543211' },
+  { label: 'Home', name: 'Nimish Rao', line: '221B MG Road', city: 'Bengaluru, Karnataka', pincode: '560001', phone: '9876543210', phoneDisplay: '93013xxxx' },
+  { label: 'Work', name: 'Nimish Rao', line: '42 Sample Street', city: 'Bengaluru, Karnataka', pincode: '560002', phone: '9876543211', phoneDisplay: '93013xxxx' },
 ]
 
 export default function Checkout() {

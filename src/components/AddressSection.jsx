@@ -31,7 +31,7 @@ export default function AddressSection({ address, savedAddresses, onChange }) {
       <h2 id="address-heading">Delivery address</h2>
       <div className="checkout-address">
         <strong>{address.label}</strong>
-        <p>{address.name}<br />{address.line}<br />{address.city} {address.pincode}<br />{address.phone}</p>
+        <p>{address.name}<br />{address.line}<br />{address.city} {address.pincode}<br />{address.phoneDisplay || address.phone}</p>
       </div>
       <div className="checkout-actions">
         <button type="button" className="btn btn-secondary" onClick={() => setMode(mode === 'choose' ? '' : 'choose')}>Change</button>
@@ -43,7 +43,7 @@ export default function AddressSection({ address, savedAddresses, onChange }) {
           {savedAddresses.map((saved) => (
             <label className="checkout-address-choice" key={saved.label}>
               <input type="radio" name="address" checked={address === saved} onChange={() => { onChange(saved); setMode('') }} />
-              <span><strong>{saved.label}</strong> — {saved.name}, {saved.line}, {saved.city} {saved.pincode}, {saved.phone}</span>
+              <span><strong>{saved.label}</strong> — {saved.name}, {saved.line}, {saved.city} {saved.pincode}, {saved.phoneDisplay || saved.phone}</span>
             </label>
           ))}
         </fieldset>

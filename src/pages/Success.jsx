@@ -57,7 +57,7 @@ export default function Success() {
             <div><dt>Estimated delivery</dt><dd>{formatDeliveryDate(estimatedDelivery(order.paidAt))}</dd></div>
             <div>
               <dt>Delivering to</dt>
-              <dd>{address.name}<br />{address.line}<br />{address.city} {address.pincode}<br />{address.phone}</dd>
+              <dd>{address.name}<br />{address.line}<br />{address.city} {address.pincode}<br />{address.phoneDisplay || address.phone}</dd>
             </div>
             {order.couponCode != null && <div><dt>Coupon used</dt><dd>{order.couponCode}</dd></div>}
           </dl>
